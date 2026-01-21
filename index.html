@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baldoria Events - The Mediterranean Party Collective</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --orange: #ff5f3a;
+            --yellow: #b6ce4d;
+            --purple: #2c2b7c;
+            --pink: #f6b3b2;
+            --cream: #efe6d3;
+            --light-blue: #efe6d3;
+        }
+
+        body {
+            font-family: 'Arial', 'Helvetica', sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: white;
+            padding: 1rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--orange);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: #1a1a1a;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--orange);
+        }
+
+        /* Hero Section with Video Background */
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--purple) 0%, var(--orange) 50%, var(--yellow) 100%);
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%232c2b7c" width="1200" height="800"/><circle cx="200" cy="200" r="100" fill="%23ff5f3a" opacity="0.3"/><circle cx="800" cy="400" r="150" fill="%23b6ce4d" opacity="0.3"/><circle cx="1000" cy="600" r="120" fill="%23f6b3b2" opacity="0.3"/></svg>');
+            background-size: cover;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            color: white;
+            padding: 2rem;
+            max-width: 900px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            font-weight: 300;
+            margin-bottom: 3rem;
+            line-height: 1.4;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .cta-primary {
+            background: white;
+            color: var(--purple);
+        }
+
+        .cta-secondary {
+            background: transparent;
+            color: white;
+            border: 3px solid white;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        /* Baldoria Definition */
+        .definition-section {
+            background: var(--cream);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .definition-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .definition-word {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--orange);
+            margin-bottom: 1rem;
+        }
+
+        .definition-text {
+            font-size: 1.4rem;
+            color: var(--purple);
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+
+        .definition-cta {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        /* Upcoming Events Carousel */
+        .upcoming-section {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .section-header {
+            max-width: 1400px;
+            margin: 0 auto 3rem;
+            padding: 0 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--purple);
+            text-transform: uppercase;
+        }
+
+        .view-all {
+            color: var(--orange);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .carousel-container {
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            padding: 0 3rem 2rem;
+        }
+
+        .carousel-container::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .carousel-container::-webkit-scrollbar-track {
+            background: var(--cream);
+        }
+
+        .carousel-container::-webkit-scrollbar-thumb {
+            background: var(--orange);
+            border-radius: 4px;
+        }
+
+        .carousel {
+            display: flex;
+            gap: 2rem;
+            padding-bottom: 1rem;
+        }
+
+        .event-card {
+            min-width: 350px;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .event-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .event-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, var(--orange), var(--pink));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+
+        .event-details {
+            padding: 2rem;
+        }
+
+        .event-date {
+            color: var(--orange);
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .event-title {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--purple);
+            margin-bottom: 0.5rem;
+        }
+
+        .event-description {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* Formats Section */
+        .formats-section {
+            padding: 5rem 2rem;
+            background: var(--cream);
+            position: relative;
+        }
+
+        .formats-mascot {
+            position: absolute;
+            top: 2rem;
+            right: 3rem;
+            font-size: 8rem;
+            opacity: 0.3;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .formats-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .formats-tagline {
+            font-size: 1.3rem;
+            color: #666;
+            font-style: italic;
+            margin-top: 0.5rem;
+        }
+
+        .formats-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .format-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .format-card:hover {
+            transform: scale(1.05);
+        }
+
+        .format-title {
+            padding: 1.5rem;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: white;
+            text-align: center;
+        }
+
+        .format-desc {
+            padding: 1rem 1.5rem;
+            font-size: 0.95rem;
+            color: #666;
+            text-align: center;
+        }
+
+        .format-image {
+            width: 100%;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            background: linear-gradient(135deg, var(--cream), white);
+        }
+
+        /* Past Events Timeline */
+        .past-events-section {
+            padding: 5rem 2rem;
+            background: white;
+            position: relative;
+        }
+
+        .timeline-mascot {
+            position: absolute;
+            top: 2rem;
+            left: 3rem;
+            font-size: 8rem;
+            opacity: 0.3;
+        }
+
+        .timeline {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            cursor: pointer;
+            padding: 1.5rem;
+            border-radius: 15px;
+            transition: background 0.3s;
+        }
+
+        .timeline-item:hover {
+            background: var(--cream);
+        }
+
+        .timeline-date {
+            min-width: 120px;
+            font-weight: 900;
+            color: var(--orange);
+            font-size: 1.1rem;
+        }
+
+        .timeline-content h3 {
+            font-size: 1.3rem;
+            color: var(--purple);
+            margin-bottom: 0.3rem;
+        }
+
+        .timeline-content p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* Volunteer Section */
+        .volunteer-section {
+            padding: 5rem 2rem;
+            background: var(--purple);
+            color: white;
+            text-align: center;
+        }
+
+        .volunteer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .volunteer-section h2 {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+        }
+
+        .volunteer-section p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+        }
+
+        .roles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .role-card {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .role-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Collaborate Section */
+        .collaborate-section {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, var(--orange), var(--yellow));
+            color: white;
+            text-align: center;
+        }
+
+        .collaborate-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .collaborate-section h2 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+        }
+
+        .collaborate-section p {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--purple);
+            color: white;
+            padding: 3rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--yellow);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--orange);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+        /* Mobile Menu */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--purple);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 1.5rem;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .section-header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .carousel-container {
+                padding: 0 1.5rem 2rem;
+            }
+
+            .event-card {
+                min-width: 280px;
+            }
+
+            .formats-mascot,
+            .timeline-mascot {
+                display: none;
+            }
+
+            .timeline-item {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">☀️ BALDORIA</div>
+        <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" onclick="closeMenu()">Home</a></li>
+            <li><a href="#upcoming" onclick="closeMenu()">Events</a></li>
+            <li><a href="#formats" onclick="closeMenu()">Formats</a></li>
+            <li><a href="#gang" onclick="closeMenu()">The Gang</a></li>
+            <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h1>The Most Authentic Melting Pot of International Party Animals Landing in Delft</h1>
+            <p class="hero-subtitle">We bring Mediterranean energy, Italian culture, and unforgettable nights to the student community</p>
+            <div class="cta-buttons">
+                <a href="https://chat.whatsapp.com/GRWdHpyNcPkGYqAywuXKII" class="cta-btn cta-primary" target="_blank">
+                    💬 Join WhatsApp
+                </a>
+                <a href="https://www.instagram.com/baldoria.club" class="cta-btn cta-secondary" target="_blank">
+                    📷 Instagram
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Definition Section -->
+    <section class="definition-section">
+        <div class="definition-content">
+            <div class="definition-word">Baldoria</div>
+            <p class="definition-text">= Revelry, cheerful party or hang-out among friends</p>
+            <p class="definition-cta">Come with yours!</p>
+        </div>
+    </section>
+
+    <!-- Upcoming Events -->
+    <section id="upcoming" class="upcoming-section">
+        <div class="section-header">
+            <h2 class="section-title">Upcoming Events</h2>
+            <a href="#" class="view-all">View All →</a>
+        </div>
+        <div class="carousel-container">
+            <div class="carousel">
+                <div class="event-card">
+                    <div class="event-image" style="background: linear-gradient(135deg, #ff5f3a, #b6ce4d);">🎤</div>
+                    <div class="event-details">
+                        <div class="event-date">February 2026</div>
+                        <h3 class="event-title">Open Mic Night</h3>
+                        <p class="event-description">Show your talent! Guitars, voices, and open stage for everyone.</p>
+                    </div>
+                </div>
+                
+                <div class="event-card">
+                    <div class="event-image" style="background: linear-gradient(135deg, #2c2b7c, #f6b3b2);">🎭</div>
+                    <div class="event-details">
+                        <div class="event-date">Spring 2026</div>
+                        <h3 class="event-title">Workshops & Live Show</h3>
+                        <p class="event-description">Music & dance workshops + Sanremo-style entertainment!</p>
+                    </div>
+                </div>
+                
+                <div class="event-card">
+                    <div class="event-image" style="background: linear-gradient(135deg, #b6ce4d, #ff5f3a);">🌷</div>
+                    <div class="event-details">
+                        <div class="event-date">April 2026</div>
+                        <h3 class="event-title">Tulip Fields Bike Trip</h3>
+                        <p class="event-description">Endless tulip fields from Leiden to Sassenheim by bike!</p>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-image" style="background: linear-gradient(135deg, #f6b3b2, #2c2b7c);">🍹</div>
+                    <div class="event-details">
+                        <div class="event-date">Every Month</div>
+                        <h3 class="event-title">Spritz Nights</h3>
+                        <p class="event-description">DJ sets, cheap drinks, and rooftop parties at Zusterlaan!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formats Section -->
+    <section id="formats" class="formats-section">
+        <div class="formats-mascot">🐙</div>
+        <div class="formats-header">
+            <h2 class="section-title">Our Formats</h2>
+            <p class="formats-tagline">Original concepts, truly inspired by our Mediterranean taste</p>
+        </div>
+        <div class="formats-grid">
+            <div class="format-card">
+                <div class="format-title" style="background: var(--orange);">🎤 LEGGERISSIMA</div>
+                <p class="format-desc">Music games, karaoke & acoustic vibes</p>
+                <div class="format-image">🎸</div>
+            </div>
+
+            <div class="format-card">
+                <div class="format-title" style="background: var(--purple);">🦁 SANREMO NIGHT</div>
+                <p class="format-desc">Italian Song Festival live in Delft</p>
+                <div class="format-image">🎭</div>
+            </div>
+
+            <div class="format-card">
+                <div class="format-title" style="background: linear-gradient(135deg, var(--pink), var(--orange));">🍹 SPRITZ & CHEERS</div>
+                <p class="format-desc">DJ sets & rooftop party nights</p>
+                <div class="format-image">💃</div>
+            </div>
+
+            <div class="format-card">
+                <div class="format-title" style="background: var(--yellow); color: var(--purple);">👨‍🍳 MASTERSCЕМ</div>
+                <p class="format-desc">Italian cooking competition</p>
+                <div class="format-image">🍝</div>
+            </div>
+
+            <div class="format-card">
+                <div class="format-title" style="background: var(--orange);">🏆 ZUSTERLYMPICS</div>
+                <p class="format-desc">Beer pong, Jenga & games triathlon</p>
+                <div class="format-image">🎲</div>
+            </div>
+
+            <div class="format-card">
+                <div class="format-title" style="background: var(--purple);">🍻 STRANGER BEERS</div>
+                <p class="format-desc">6 strangers, 6 drinks, 1 table</p>
+                <div class="format-image">💬</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Past Events -->
+    <section class="past-events-section">
+        <div class="timeline-mascot">🦅</div>
+        <div class="section-header">
+            <h2 class="section-title">Past Events</h2>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item" onclick="window.open('https://t.me/+D5Av0nkNNFY1MzZk', '_blank')">
+                <div class="timeline-date">Dec 2024</div>
+                <div class="timeline-content">
+                    <h3>🎄 Christmas Market x ESN</h3>
+                    <p>Ornament-making, unplugged concert & Italian Christmas treats</p>
+                </div>
+            </div>
+
+            <div class="timeline-item" onclick="window.open('https://t.me/+D5Av0nkNNFY1MzZk', '_blank')">
+                <div class="timeline-date">Nov 2024</div>
+                <div class="timeline-content">
+                    <h3>🕺 Gotta Feelin' DJ Set</h3>
+                    <p>'00s/'10s throwback party night at Zusterlaan</p>
+                </div>
+            </div>
+
+            <div class="timeline-item" onclick="window.open('https://t.me/+D5Av0nkNNFY1MzZk', '_blank')">
+                <div class="timeline-date">Sep 2024</div>
+                <div class="timeline-content">
+                    <h3>🦆 Ducky Fest x Energy for Refugees</h3>
+                    <p>The biggest international students party in Delft</p>
+                </div>
+            </div>
+
+            <div class="timeline-item" onclick="window.open('https://t.me/+D5Av0nkNNFY1MzZk', '_blank')">
+                <div class="timeline-date">Sep 2024</div>
+                <div class="timeline-content">
+                    <h3>🌕 Lake Bloody Moon</h3>
+                    <p>Sangria, DJ set & lunar eclipse at Delftse Hout</p>
+                </div>
+            </div>
+
+            <div class="timeline-item" onclick="window.open('https://t.me/+D5Av0nkNNFY1MzZk', '_blank')">
+                <div class="timeline-date">Aug 2024</div>
+                <div class="timeline-content">
+                    <h3>🎤 Leggerissima Premiere</h3>
+                    <p>First edition of our flagship karaoke & music games night</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Volunteer Section -->
+    <section id="gang" class="volunteer-section">
+        <div class="volunteer-content">
+            <h2>Join The Gang</h2>
+            <p>Be part of the team that makes Baldoria happen!</p>
+            <div class="roles-grid">
+                <div class="role-card">
+                    <h3>📱 Social Media Manager</h3>
+                    <p>Create content & engage the community</p>
+                </div>
+                <div class="role-card">
+                    <h3>🎉 Event Planner</h3>
+                    <p>Organize unforgettable experiences</p>
+                </div>
+                <div class="role-card">
+                    <h3>🎨 Graphic Designer</h3>
+                    <p>Design posters & visual content</p>
+                </div>
+                <div class="role-card">
+                    <h3>🎵 DJ / Music Curator</h3>
+                    <p>Create the perfect party vibes</p>
+                </div>
+            </div>
+            <a href="#contact" class="cta-btn cta-primary">Get Involved</a>
+        </div>
+    </section>
+
+    <!-- Collaborate Section -->
+    <section class="collaborate-section">
+        <div class="collaborate-content">
+            <h2>Let's Collaborate!</h2>
+            <p>We're always open to partnerships, sponsorships, and promoting events that align with our community spirit.</p>
+            <a href="#contact" class="cta-btn cta-primary" style="background: var(--purple);">Contact Us</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Baldoria Events</h3>
+                <p>The Mediterranean party collective bringing Italian culture and unforgettable nights to Delft's student community.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#upcoming">Upcoming Events</a></li>
+                    <li><a href="#formats">Our Formats</a></li>
+                    <li><a href="#gang">Join The Gang</a></li>
+                    <li><a href="https://t.me/+D5Av0nkNNFY1MzZk" target="_blank">Photo Gallery</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Connect</h3>
+                <ul class="footer-links">
+                    <li><a href="https://chat.whatsapp.com/GRWdHpyNcPkGYqAywuXKII" target="_blank">💬 WhatsApp Group</a></li>
+                    <li><a href="https://t.me/+D5Av0nkNNFY1MzZk" target="_blank">📸 Telegram Channel</a></li>
+                    <li><a href="https://www.instagram.com/baldoria.club" target="_blank">📷 Instagram</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Locations</h3>
+                <ul class="footer-links">
+                    <li>📍 DUWO Zusterlaan, Delft</li>
+                    <li>📍 X TU Delft Campus</li>
+                    <li>📧 Contact: baldoria@example.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>☀️ BALDORIA EVENTS 🦁 | © 2024-2026 | Made with Mediterranean passion</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        function closeMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.remove('active');
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const navHeight = document.querySelector('nav').offsetHeight;
+                    const targetPosition = target.offsetTop - navHeight;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const nav = document.querySelector('nav');
+            const navLinks = document.getElementById('navLinks');
+            const menuToggle = document.querySelector('.menu-toggle');
+            
+            if (navLinks.classList.contains('active') && 
+                !nav.contains(event.target)) {
+                navLinks.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
